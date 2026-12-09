@@ -279,7 +279,10 @@
     }
 
     .animate-float,
-    .animate-pop-in {
+    .animate-pop-in,
+    .animate-pulse,
+    .animate-in,
+    .animate-out {
       animation: none !important;
     }
 

@@ -222,6 +222,7 @@ export function OrderDialog({
                   type="checkbox"
                   checked={wantsCard}
                   onChange={(e) => setWantsCard(e.target.checked)}
+                  aria-controls="card-fields"
                   className="mt-0.5 size-5 shrink-0 accent-bubblegum-deep"
                 />
                 <span>
@@ -235,67 +236,67 @@ export function OrderDialog({
                 </span>
               </label>
 
-              <AnimatePresence initial={false}>
-                {wantsCard && (
-                  <m.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="grid gap-3 pt-4 pb-1">
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="grid gap-1.5">
-                          <Label htmlFor="card-to" className="font-extrabold text-ink">
-                            Para
-                          </Label>
-                          <Input
-                            id="card-to"
-                            required
-                            maxLength={40}
-                            value={card.to}
-                            onChange={(e) => setCard((c) => ({ ...c, to: e.target.value }))}
-                            placeholder="Mamá"
-                            className="h-11 rounded-2xl border-2 bg-white px-3 text-base"
-                          />
-                        </div>
-                        <div className="grid gap-1.5">
-                          <Label htmlFor="card-from" className="font-extrabold text-ink">
-                            De <span className="font-normal text-ink-soft">(opcional)</span>
-                          </Label>
-                          <Input
-                            id="card-from"
-                            maxLength={40}
-                            value={card.from}
-                            onChange={(e) => setCard((c) => ({ ...c, from: e.target.value }))}
-                            placeholder="Tu nombre"
-                            className="h-11 rounded-2xl border-2 bg-white px-3 text-base"
-                          />
-                        </div>
-                      </div>
-                      <div className="grid gap-1.5">
-                        <Label htmlFor="card-message" className="font-extrabold text-ink">
-                          Mensaje
-                        </Label>
-                        <textarea
-                          id="card-message"
-                          required
-                          maxLength={CARD_MAX}
-                          rows={3}
-                          value={card.message}
-                          onChange={(e) => setCard((c) => ({ ...c, message: e.target.value }))}
-                          placeholder="¡Feliz cumple! Para la mejor mamá, unas deliciosas galletas"
-                          className="w-full resize-none rounded-2xl border-2 border-input bg-white px-3 py-2 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                        />
-                        <span className="text-right text-xs text-ink-soft" aria-live="polite">
-                          {card.message.length}/{CARD_MAX}
-                        </span>
-                      </div>
+              {/* Siempre montado a proposito: AnimatePresence congela las props del subarbol
+                  que sale, y con `required` congelado en true el envio quedaba bloqueado 250 ms
+                  despues de desmarcar la casilla. `inert` lo saca del tabulador al cerrarse. */}
+              <m.div
+                id="card-fields"
+                initial={false}
+                animate={wantsCard ? { opacity: 1, height: "auto" } : { opacity: 0, height: 0 }}
+                transition={{ duration: 0.25 }}
+                className="overflow-hidden"
+                inert={!wantsCard}
+              >
+                <div className="grid gap-3 pt-4 pb-1">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="grid gap-1.5">
+                      <Label htmlFor="card-to" className="font-extrabold text-ink">
+                        Para
+                      </Label>
+                      <Input
+                        id="card-to"
+                        required={wantsCard}
+                        maxLength={40}
+                        value={card.to}
+                        onChange={(e) => setCard((c) => ({ ...c, to: e.target.value }))}
+                        placeholder="Mamá"
+                        className="h-11 rounded-2xl border-2 bg-white px-3 text-base"
+                      />
                     </div>
-                  </m.div>
-                )}
-              </AnimatePresence>
+                    <div className="grid gap-1.5">
+                      <Label htmlFor="card-from" className="font-extrabold text-ink">
+                        De <span className="font-normal text-ink-soft">(opcional)</span>
+                      </Label>
+                      <Input
+                        id="card-from"
+                        maxLength={40}
+                        value={card.from}
+                        onChange={(e) => setCard((c) => ({ ...c, from: e.target.value }))}
+                        placeholder="Tu nombre"
+                        className="h-11 rounded-2xl border-2 bg-white px-3 text-base"
+                      />
+                    </div>
+                  </div>
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="card-message" className="font-extrabold text-ink">
+                      Mensaje
+                    </Label>
+                    <textarea
+                      id="card-message"
+                      required={wantsCard}
+                      maxLength={CARD_MAX}
+                      rows={3}
+                      value={card.message}
+                      onChange={(e) => setCard((c) => ({ ...c, message: e.target.value }))}
+                      placeholder="¡Feliz cumple! Para la mejor mamá, unas deliciosas galletas"
+                      className="w-full resize-none rounded-2xl border-2 border-input bg-white px-3 py-2 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                    />
+                    <span className="text-right text-xs text-ink-soft" aria-live="polite">
+                      {card.message.length}/{CARD_MAX}
+                    </span>
+                  </div>
+                </div>
+              </m.div>
             </div>
           )}
 
