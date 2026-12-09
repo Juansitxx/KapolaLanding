@@ -155,6 +155,15 @@ await saveJpg(crop(GRID, 247, 843, 245, 325), "meme-uno");
 await saveJpg(crop(GRID, 247, 1215, 245, 282), "a-que-sabe-colombia");
 await saveJpg(crop(GRID, 494, 1215, 245, 282), "meme-perro");
 
+// Galleta mordida de la lamina de personajes del manual: icono del carrito
+// flotante. Es el simbolo propio de la marca para "ya se la comieron"; una
+// bolsa de compra generica no dice nada de Kapola.
+await sharp("assets/marca/PERSONAJES-07.png")
+  .trim({ threshold: 10 })
+  .resize({ width: 160 })
+  .png()
+  .toFile(`${OUT}/galleta-mordida.png`);
+
 // Íconos y Open Graph (app/): isotipo de galleta y lockup oficial
 {
   // Lienzo del tote del manual (p. 23): el rosa del logo y de los personajes contrasta.

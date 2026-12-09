@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import { ShoppingBag } from "lucide-react";
 
+import galletaMordida from "@/public/images/galleta-mordida.png";
 import { formatCOP } from "@/lib/site";
 import { useCart } from "@/components/cart/cart-provider";
 // El formulario del pedido es el componente mas pesado y no hace falta hasta que
@@ -30,15 +31,18 @@ export function FloatingCart() {
             className="fixed inset-x-3 bottom-3 z-40 sm:inset-x-auto sm:right-6 sm:bottom-6"
           >
             <div className="flex items-center gap-3 rounded-full border border-blush-strong bg-white p-2 pl-3 shadow-pop sm:gap-5">
+              {/* La galleta mordida de los personajes del manual: al agregar, pega
+                  el mordisco (giro corto y asentamiento). Solo transform, para que
+                  siga yendo por compositor y lo suprima reducedMotion="user". */}
               <m.span
                 key={addedTick}
-                initial={{ scale: 1 }}
-                animate={{ scale: [1, 1.3, 0.9, 1] }}
-                transition={{ duration: 0.3 }}
-                className="relative grid size-12 shrink-0 place-items-center rounded-full bg-cream text-bubblegum-deep"
+                initial={{ rotate: 0, scale: 1 }}
+                animate={{ rotate: [0, -14, 9, -4, 0], scale: [1, 1.12, 0.96, 1.02, 1] }}
+                transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+                className="relative grid size-12 shrink-0 place-items-center rounded-full bg-blush-strong"
                 aria-hidden="true"
               >
-                <ShoppingBag className="size-6" />
+                <Image src={galletaMordida} alt="" sizes="32px" className="w-8" />
                 <span className="absolute -top-1 -right-1 grid min-w-6 place-items-center rounded-full border-2 border-white bg-bubblegum-fill px-1 text-xs font-black text-white">
                   {count}
                 </span>
