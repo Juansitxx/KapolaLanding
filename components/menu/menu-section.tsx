@@ -1,6 +1,38 @@
 import { menu } from "@/data/menu";
+import { baseUrl, site } from "@/lib/site";
 import { Reveal } from "@/components/reveal";
 import { ProductCard } from "@/components/menu/product-card";
+
+// Rich results de precio en Google. Se derivan de `menu`, nunca se duplican a mano,
+// y los `@id`/`url` apuntan al ancla real que renderiza la lista (`#producto-<id>`).
+// `badge` solo se usa para ediciones limitadas, de ahi el mapeo de `availability`.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: `Menu ${site.name}`,
+  itemListElement: menu.map((product, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Product",
+      "@id": `${baseUrl()}/#producto-${product.id}`,
+      name: product.name,
+      description: product.detail,
+      image: `${baseUrl()}${product.image.src}`,
+      brand: { "@type": "Brand", name: site.name },
+      offers: {
+        "@type": "Offer",
+        price: product.price,
+        priceCurrency: "COP",
+        availability: product.badge
+          ? "https://schema.org/LimitedAvailability"
+          : "https://schema.org/InStock",
+        url: `${baseUrl()}/#producto-${product.id}`,
+        seller: { "@id": `${baseUrl()}/#kapola` },
+      },
+    },
+  })),
+};
 
 const steps = [
   "Agrega tus galletas al pedido",
@@ -11,6 +43,7 @@ const steps = [
 export function MenuSection() {
   return (
     <section id="menu" className="relative bg-blush section-shell">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="candy-title text-5xl sm:text-6xl">El menú</h2>

@@ -19,14 +19,21 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl()),
-  title: "Kapola · Galletas artesanales en Ibagué",
+  title: "Kapola · Galletas artesanales con domicilio en Ibagué",
   description,
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Kapola · El sabor que llena tu corazón",
     description,
+    url: baseUrl(),
     locale: "es_CO",
     type: "website",
     siteName: "Kapola",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kapola · El sabor que llena tu corazón",
+    description,
   },
 };
 
